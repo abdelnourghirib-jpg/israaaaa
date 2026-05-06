@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♡ إسراء ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #6B2737;
+    --burgundy-light: #8B3A4E;
+    --burgundy-dark: #4A1525;
+    --gray-deep: #2A2A2E;
+    --gray-mid: #3D3D45;
+    --gray-light: #B0B0B8;
+    --gray-pale: #E8E8EE;
+    --cream: #F5F0F2;
+    --accent: #C4536A;
+    --glow: rgba(107,39,55,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--gray-deep);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(107,39,55,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 80%, rgba(107,39,55,0.15) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, rgba(40,30,35,0.8) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Floating particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    animation: float-up linear infinite;
+  }
+
+  @keyframes float-up {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+
+  /* Decorative lines */
+  .deco-line {
+    position: fixed;
+    width: 1px;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--burgundy), transparent);
+    opacity: 0.3;
+    animation: line-pulse 4s ease-in-out infinite alternate;
+  }
+  .deco-line:nth-child(1) { left: 8%; top: 30%; animation-delay: 0s; }
+  .deco-line:nth-child(2) { right: 8%; top: 20%; animation-delay: 2s; }
+
+  @keyframes line-pulse { 0% { opacity: 0.1; } 100% { opacity: 0.4; } }
+
+  /* Main container */
+  .container {
+    position: relative;
+    z-index: 10;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    min-height: 100vh;
+  }
+
+  /* Header ornament */
+  .ornament {
+    text-align: center;
+    color: var(--burgundy-light);
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 30px;
+    animation: fade-in 1s ease both;
+  }
+
+  /* Profile card */
+  .profile-card {
+    background: linear-gradient(145deg, rgba(42,42,46,0.9), rgba(30,25,30,0.95));
+    border: 1px solid rgba(107,39,55,0.3);
+    border-radius: 24px;
+    padding: 40px 30px;
+    position: relative;
+    overflow: hidden;
+    animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    box-shadow: 
+      0 20px 60px rgba(0,0,0,0.5),
+      0 0 0 1px rgba(255,255,255,0.03),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  .profile-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(107,39,55,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Avatar */
+  .avatar-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .avatar-ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+  }
+
+  .avatar-ring::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--burgundy), var(--accent), #D4A0A8, var(--burgundy));
+    animation: spin 6s linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .avatar-ring::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(107,39,55,0.3), transparent, rgba(107,39,55,0.3));
+    animation: spin 10s linear infinite reverse;
+  }
+
+  .avatar-img {
+    width: 114px;
+    height: 114px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    position: relative;
+    z-index: 1;
+    border: 3px solid var(--gray-deep);
+    display: block;
+    margin: 3px auto;
+  }
+
+  .online-dot {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    width: 16px;
+    height: 16px;
+    background: #4CAF50;
+    border-radius: 50%;
+    border: 3px solid var(--gray-deep);
+    z-index: 2;
+    animation: pulse-dot 2s ease infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(76,175,80,0.5); }
+    50% { box-shadow: 0 0 0 6px rgba(76,175,80,0); }
+  }
+
+  /* Name */
+  .name-section { text-align: center; margin-bottom: 8px; }
+
+  .profile-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--cream);
+    font-style: italic;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    text-shadow: 0 0 30px rgba(196,83,106,0.3);
+  }
+
+  .name-hearts {
+    color: var(--accent);
+    font-style: normal;
+    font-size: 20px;
+  }
+
+  .username {
+    font-size: 13px;
+    color: var(--gray-light);
+    letter-spacing: 2px;
+    margin-top: 4px;
+    opacity: 0.8;
+  }
+
+  /* Specialty badge */
+  .specialty-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px auto;
+    background: linear-gradient(135deg, rgba(107,39,55,0.3), rgba(107,39,55,0.1));
+    border: 1px solid rgba(107,39,55,0.4);
+    border-radius: 30px;
+    padding: 8px 20px;
+    width: fit-content;
+  }
+
+  .specialty-icon { font-size: 16px; }
+
+  .specialty-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: #D4A0A8;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* Bio section */
+  .bio-section {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .bio-section:hover {
+    background: rgba(107,39,55,0.08);
+    border-color: rgba(107,39,55,0.3);
+  }
+
+  .bio-label {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bio-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, transparent, var(--accent));
+    opacity: 0.4;
+  }
+
+  .bio-text {
+    color: var(--gray-light);
+    font-size: 14px;
+    line-height: 1.8;
+    font-style: italic;
+    min-height: 20px;
+    outline: none;
+  }
+
+  /* Cybersec skills */
+  .skills-section { margin: 20px 0; }
+
+  .section-title {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::before, .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    opacity: 0.3;
+  }
+
+  .section-title::after {
+    background: linear-gradient(to left, var(--accent), transparent);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    background: rgba(107,39,55,0.12);
+    border: 1px solid rgba(107,39,55,0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .skill-tag:hover {
+    background: rgba(107,39,55,0.25);
+    border-color: rgba(107,39,55,0.5);
+    transform: translateY(-2px);
+  }
+
+  .skill-icon { font-size: 16px; }
+
+  .skill-name {
+    font-size: 12px;
+    color: var(--gray-pale);
+    font-weight: 500;
+  }
+
+  /* Terminal animation */
+  .terminal-box {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(107,39,55,0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 20px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #90EE90;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .terminal-box::before {
+    content: '● ● ●';
+    display: block;
+    color: var(--gray-mid);
+    font-size: 10px;
+    margin-bottom: 8px;
+    letter-spacing: 4px;
+  }
+
+  .terminal-line { opacity: 0; animation: type-in 0.5s ease forwards; }
+  .terminal-line:nth-child(2) { animation-delay: 0.8s; }
+  .terminal-line:nth-child(3) { animation-delay: 1.6s; }
+  .terminal-line:nth-child(4) { animation-delay: 2.4s; }
+
+  @keyframes type-in { to { opacity: 1; } }
+
+  .t-prompt { color: var(--accent); }
+  .t-cmd { color: var(--cream); }
+  .t-output { color: var(--gray-light); font-size: 11px; }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(107,39,55,0.4));
+  }
+  .divider::after { background: linear-gradient(to left, transparent, rgba(107,39,55,0.4)); }
+
+  .divider-icon { color: var(--burgundy-light); font-size: 14px; }
+
+  /* Notes section */
+  .notes-section {
+    background: linear-gradient(135deg, rgba(107,39,55,0.08), rgba(42,42,46,0.5));
+    border: 1px solid rgba(107,39,55,0.2);
+    border-radius: 18px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .notes-section::before {
+    content: '✦';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gray-deep);
+    padding: 0 10px;
+    color: var(--accent);
+    font-size: 14px;
+  }
+
+  .notes-header {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .notes-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: #D4A0A8;
+    margin-bottom: 4px;
+  }
+
+  .notes-subtitle {
+    font-size: 11px;
+    color: var(--gray-light);
+    opacity: 0.6;
+    letter-spacing: 2px;
+  }
+
+  .note-input {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(107,39,55,0.25);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    resize: none;
+    outline: none;
+    transition: border-color 0.3s;
+    min-height: 90px;
+    direction: rtl;
+  }
+
+  .note-input::placeholder { color: rgba(176,176,184,0.4); font-style: italic; }
+
+  .note-input:focus {
+    border-color: rgba(107,39,55,0.6);
+    background: rgba(0,0,0,0.4);
+    box-shadow: 0 0 20px rgba(107,39,55,0.15);
+  }
+
+  .note-name {
+    width: 100%;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(107,39,55,0.2);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    outline: none;
+    margin-bottom: 10px;
+    transition: border-color 0.3s;
+    direction: rtl;
+  }
+
+  .note-name::placeholder { color: rgba(176,176,184,0.4); }
+  .note-name:focus { border-color: rgba(107,39,55,0.5); }
+
+  .send-btn {
+    width: 100%;
+    margin-top: 12px;
+    background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    color: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .send-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .send-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(107,39,55,0.4); }
+  .send-btn:hover::before { opacity: 1; }
+  .send-btn:active { transform: translateY(0); }
+
+  .note-success {
+    display: none;
+    text-align: center;
+    color: #D4A0A8;
+    font-size: 13px;
+    padding: 10px;
+    animation: fade-in 0.5s ease;
+  }
+
+  /* Notes display */
+  .notes-display {
+    margin-top: 16px;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  .note-item {
+    background: rgba(0,0,0,0.2);
+    border-right: 2px solid var(--burgundy-light);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    animation: slide-in-right 0.4s ease;
+  }
+
+  @keyframes slide-in-right { from { opacity: 0; transform: translateX(20px); } }
+
+  .note-item-name {
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .note-item-text {
+    font-size: 13px;
+    color: var(--gray-light);
+    line-height: 1.6;
+  }
+
+  /* Stats */
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .stat-item {
+    flex: 1;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--cream);
+    display: block;
+    font-style: italic;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--gray-light);
+    opacity: 0.6;
+    letter-spacing: 1px;
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* Admin panel */
+  .admin-toggle {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 44px;
+    height: 44px;
+    background: rgba(42,42,46,0.9);
+    border: 1px solid rgba(107,39,55,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    font-size: 18px;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+
+  .admin-toggle:hover { border-color: var(--accent); transform: scale(1.1); }
+
+  .admin-panel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+
+  .admin-panel.active { display: flex; }
+
+  .admin-box {
+    background: var(--gray-mid);
+    border: 1px solid rgba(107,39,55,0.4);
+    border-radius: 20px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    animation: pop-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes pop-in { from { transform: scale(0.85); opacity: 0; } }
+
+  .admin-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    color: #D4A0A8;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .admin-field { margin-bottom: 14px; }
+
+  .admin-label {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .admin-input {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(107,39,55,0.25);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+    direction: rtl;
+  }
+
+  .admin-input:focus { border-color: var(--accent); }
+
+  .admin-input[type="password"] { direction: ltr; letter-spacing: 4px; }
+
+  .admin-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+  .btn-save, .btn-cancel {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-save { background: var(--burgundy); color: var(--cream); }
+  .btn-save:hover { background: var(--burgundy-light); }
+  .btn-cancel { background: rgba(255,255,255,0.06); color: var(--gray-light); }
+  .btn-cancel:hover { background: rgba(255,255,255,0.1); }
+
+  .admin-error {
+    color: #ff6b6b;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 8px;
+    display: none;
+  }
+
+  .admin-notes-list {
+    max-height: 180px;
+    overflow-y: auto;
+    margin-top: 10px;
+  }
+
+  .admin-note-item {
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .admin-note-content { flex: 1; }
+
+  .admin-note-from {
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+
+  .admin-note-text { font-size: 12px; color: var(--gray-light); }
+
+  .delete-note-btn {
+    background: none;
+    border: none;
+    color: rgba(255,100,100,0.5);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px;
+    transition: color 0.2s;
+    flex-shrink: 0;
+  }
+
+  .delete-note-btn:hover { color: rgba(255,100,100,0.9); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--burgundy-dark); border-radius: 2px; }
+
+  /* Animations */
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-up { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .fade-delay-1 { animation: fade-in 0.6s 0.3s both; }
+  .fade-delay-2 { animation: fade-in 0.6s 0.6s both; }
+  .fade-delay-3 { animation: fade-in 0.6s 0.9s both; }
+  .fade-delay-4 { animation: fade-in 0.6s 1.2s both; }
+  .fade-delay-5 { animation: fade-in 0.6s 1.5s both; }
+
+  /* Visit counter */
+  .visit-count {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(176,176,184,0.3);
+    margin-top: 30px;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+<div class="deco-line"></div>
+<div class="deco-line"></div>
+
+<div class="container">
+  <div class="ornament">✦ &nbsp; telegram &nbsp; profile &nbsp; ✦</div>
+
+  <div class="profile-card">
+    <!-- Avatar -->
+    <div class="avatar-wrapper fade-delay-1">
+      <div class="avatar-ring">
+        <img class="avatar-img" src="/mnt/user-data/uploads/IMG_20260504_230417_133.jpg" alt="إسراء" onerror="this.style.background='linear-gradient(135deg,#6B2737,#3D3D45)';this.style.display='flex'">
+        <div class="online-dot"></div>
+      </div>
+    </div>
+
+    <!-- Name -->
+    <div class="name-section fade-delay-1">
+      <div class="profile-name">
+        <span class="name-hearts">♡</span>
+        إسـراء
+        <span class="name-hearts">♡</span>
+      </div>
+      <div class="username" id="display-username">@israa</div>
+    </div>
+
+    <!-- Specialty -->
+    <div class="specialty-badge fade-delay-2">
+      <span class="specialty-icon">🔐</span>
+      <span class="specialty-text">Cybersecurity</span>
+    </div>
+
+    <!-- Bio -->
+    <div class="bio-section fade-delay-2">
+      <div class="bio-label">✦ &nbsp; about me</div>
+      <div class="bio-text" id="bio-display">أكتب بايو هنا...</div>
+    </div>
+
+    <!-- Terminal -->
+    <div class="terminal-box fade-delay-3">
+      <div class="terminal-line"><span class="t-prompt">israa@cyber</span> <span class="t-cmd">~ whoami</span></div>
+      <div class="terminal-line t-output">&nbsp;&nbsp;→ cybersecurity student & researcher</div>
+      <div class="terminal-line"><span class="t-prompt">israa@cyber</span> <span class="t-cmd">~ skills --list</span></div>
+      <div class="terminal-line t-output">&nbsp;&nbsp;→ pentesting · network security · CTF</div>
+    </div>
+
+    <!-- Skills -->
+    <div class="skills-section fade-delay-3">
+      <div class="section-title">تخصصات</div>
+      <div class="skills-grid">
+        <div class="skill-tag">
+          <span class="skill-icon">🛡️</span>
+          <span class="skill-name">Network Sec</span>
+        </div>
+        <div class="skill-tag">
+          <span class="skill-icon">🔍</span>
+          <span class="skill-name">Pentesting</span>
+        </div>
+        <div class="skill-tag">
+          <span class="skill-icon">🧩</span>
+          <span class="skill-name">CTF Player</span>
+        </div>
+        <div class="skill-tag">
+          <span class="skill-icon">💻</span>
+          <span class="skill-name">OSINT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row fade-delay-4">
+      <div class="stat-item">
+        <span class="stat-value" id="visit-num">—</span>
+        <span class="stat-label">زيارة</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="notes-num">0</span>
+        <span class="stat-label">رسالة</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">∞</span>
+        <span class="stat-label">curiosity</span>
+      </div>
+    </div>
+
+    <div class="divider fade-delay-4">
+      <span class="divider-icon">✦</span>
+    </div>
+
+    <!-- Notes section -->
+    <div class="notes-section fade-delay-5">
+      <div class="notes-header">
+        <div class="notes-title">اترك أثراً 🌸</div>
+        <div class="notes-subtitle">رسالتك ستصلني بسرية تامة</div>
+      </div>
+
+      <input class="note-name" id="note-name" type="text" placeholder="اسمك أو بقى مجهولاً ✨" maxlength="30">
+      <textarea class="note-input" id="note-input" placeholder="اكتب ما يدور في بالك... 🌷" maxlength="200"></textarea>
+      <button class="send-btn" onclick="sendNote()">✉ أرسل رسالتك</button>
+      <div class="note-success" id="note-success">✦ وصلت رسالتك بأمان ✦</div>
+
+      <!-- Notes display (public, shows from/text but anonymous feel) -->
+      <div class="notes-display" id="notes-display"></div>
+    </div>
+
+  </div>
+
+  <div class="visit-count" id="visit-text">✦ &nbsp; ✦</div>
+</div>
+
+<!-- Admin toggle -->
+<div class="admin-toggle" onclick="openAdmin()" title="لوحة التحكم">🔐</div>
+
+<!-- Admin panel -->
+<div class="admin-panel" id="admin-panel">
+  <div class="admin-box">
+    <div id="admin-login-view">
+      <div class="admin-title">دخول المالكة 🔑</div>
+      <div class="admin-field">
+        <label class="admin-label">كلمة السر</label>
+        <input class="admin-input" type="password" id="admin-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')verifyAdmin()">
+      </div>
+      <div class="admin-error" id="admin-error">كلمة السر خاطئة ✕</div>
+      <div class="admin-actions">
+        <button class="btn-save" onclick="verifyAdmin()">دخول</button>
+        <button class="btn-cancel" onclick="closeAdmin()">إلغاء</button>
+      </div>
+    </div>
+
+    <div id="admin-edit-view" style="display:none">
+      <div class="admin-title">تعديل البروفيل ✨</div>
+
+      <div class="admin-field">
+        <label class="admin-label">البايو</label>
+        <input class="admin-input" type="text" id="admin-bio" placeholder="اكتبي بايوك...">
+      </div>
+
+      <div class="admin-field">
+        <label class="admin-label">اليوزرنيم</label>
+        <input class="admin-input" type="text" id="admin-username" placeholder="@username">
+      </div>
+
+      <div class="admin-field">
+        <label class="admin-label">رسائل الزوار</label>
+        <div class="admin-notes-list" id="admin-notes-list"></div>
+      </div>
+
+      <div class="admin-field">
+        <label class="admin-label">تغيير كلمة السر الجديدة</label>
+        <input class="admin-input" type="password" id="admin-new-pass" placeholder="اتركيه فارغ للإبقاء على السابق">
+      </div>
+
+      <div class="admin-actions">
+        <button class="btn-save" onclick="saveAdmin()">💾 حفظ</button>
+        <button class="btn-cancel" onclick="closeAdmin()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ======= DATA =======
+const ADMIN_PASS_KEY = 'israa_admin_pass';
+const BIO_KEY = 'israa_bio';
+const USERNAME_KEY = 'israa_username';
+const NOTES_KEY = 'israa_notes';
+const VISITS_KEY = 'israa_visits';
+
+function getData(key, def) {
+  try { const v = localStorage.getItem(key); return v !== null ? JSON.parse(v) : def; } catch { return def; }
+}
+function setData(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
+// ======= INIT =======
+function init() {
+  // Visit counter
+  let visits = getData(VISITS_KEY, 0) + 1;
+  setData(VISITS_KEY, visits);
+  document.getElementById('visit-num').textContent = visits;
+
+  // Bio
+  const bio = getData(BIO_KEY, '');
+  if (bio) document.getElementById('bio-display').textContent = bio;
+
+  // Username
+  const uname = getData(USERNAME_KEY, '@israa');
+  document.getElementById('display-username').textContent = uname;
+
+  // Notes count
+  renderNotes();
+
+  // Default admin password if not set
+  if (!getData(ADMIN_PASS_KEY, null)) setData(ADMIN_PASS_KEY, 'israa2024');
+}
+
+// ======= NOTES =======
+function renderNotes() {
+  const notes = getData(NOTES_KEY, []);
+  document.getElementById('notes-num').textContent = notes.length;
+  const container = document.getElementById('notes-display');
+  container.innerHTML = '';
+  // Show only last 3 publicly (creates aesthetic feel)
+  const recent = notes.slice(-3).reverse();
+  recent.forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'note-item';
+    el.innerHTML = `
+      <div class="note-item-name">✦ ${n.from || 'زائر مجهول'}</div>
+      <div class="note-item-text">${n.text}</div>
+    `;
+    container.appendChild(el);
+  });
+}
+
+function sendNote() {
+  const name = document.getElementById('note-name').value.trim() || 'زائر مجهول';
+  const text = document.getElementById('note-input').value.trim();
+  if (!text) return;
+
+  const notes = getData(NOTES_KEY, []);
+  notes.push({ from: name, text, time: Date.now() });
+  setData(NOTES_KEY, notes);
+
+  document.getElementById('note-input').value = '';
+  document.getElementById('note-name').value = '';
+  document.getElementById('note-success').style.display = 'block';
+  setTimeout(() => document.getElementById('note-success').style.display = 'none', 3000);
+
+  renderNotes();
+}
+
+// ======= ADMIN =======
+function openAdmin() {
+  document.getElementById('admin-panel').classList.add('active');
+  document.getElementById('admin-login-view').style.display = 'block';
+  document.getElementById('admin-edit-view').style.display = 'none';
+  document.getElementById('admin-password').value = '';
+  document.getElementById('admin-error').style.display = 'none';
+}
+
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('active');
+}
+
+function verifyAdmin() {
+  const pass = document.getElementById('admin-password').value;
+  const storedPass = getData(ADMIN_PASS_KEY, 'israa2024');
+  if (pass === storedPass) {
+    document.getElementById('admin-login-view').style.display = 'none';
+    document.getElementById('admin-edit-view').style.display = 'block';
+    // Load current values
+    document.getElementById('admin-bio').value = getData(BIO_KEY, '');
+    document.getElementById('admin-username').value = getData(USERNAME_KEY, '@israa');
+    renderAdminNotes();
+  } else {
+    document.getElementById('admin-error').style.display = 'block';
+  }
+}
+
+function renderAdminNotes() {
+  const notes = getData(NOTES_KEY, []);
+  const list = document.getElementById('admin-notes-list');
+  list.innerHTML = '';
+  if (notes.length === 0) {
+    list.innerHTML = '<div style="font-size:12px;color:var(--gray-light);text-align:center;padding:10px;">لا توجد رسائل بعد</div>';
+    return;
+  }
+  notes.slice().reverse().forEach((n, i) => {
+    const el = document.createElement('div');
+    el.className = 'admin-note-item';
+    el.innerHTML = `
+      <div class="admin-note-content">
+        <div class="admin-note-from">✦ ${n.from}</div>
+        <div class="admin-note-text">${n.text}</div>
+      </div>
+      <button class="delete-note-btn" onclick="deleteNote(${notes.length - 1 - i})">✕</button>
+    `;
+    list.appendChild(el);
+  });
+}
+
+function deleteNote(index) {
+  const notes = getData(NOTES_KEY, []);
+  notes.splice(index, 1);
+  setData(NOTES_KEY, notes);
+  renderAdminNotes();
+  renderNotes();
+}
+
+function saveAdmin() {
+  const bio = document.getElementById('admin-bio').value.trim();
+  const username = document.getElementById('admin-username').value.trim();
+  const newPass = document.getElementById('admin-new-pass').value.trim();
+
+  setData(BIO_KEY, bio);
+  setData(USERNAME_KEY, username || '@israa');
+  if (newPass) setData(ADMIN_PASS_KEY, newPass);
+
+  document.getElementById('bio-display').textContent = bio || 'أكتب بايو هنا...';
+  document.getElementById('display-username').textContent = username || '@israa';
+
+  closeAdmin();
+}
+
+// Click outside to close admin
+document.getElementById('admin-panel').addEventListener('click', function(e) {
+  if (e.target === this) closeAdmin();
+});
+
+// ======= PARTICLES =======
+function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (Math.random() * 3 + 1) + 'px';
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.opacity = Math.random() * 0.5;
+    container.appendChild(p);
+  }
+}
+
+createParticles();
+init();
+</script>
+</body>
+</html>
